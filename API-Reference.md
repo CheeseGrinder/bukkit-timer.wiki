@@ -61,14 +61,14 @@ public class TestTimer {
 
     public runLater() {
         // After 5 seconds callback was called
-        timer.runLater(5f, () -> {
+        timer.runLater(5, () -> {
              Bukkit.broadcastMessage("called after 5 secondes");
         });
     }
 
     public runLaterAsync() {
         // After 5 seconds callback was called
-        timer.runLaterAsync(5f, () -> {
+        timer.runLaterAsync(5, () -> {
              Bukkit.broadcastMessage("called after 5 secondes");
         });
     }
