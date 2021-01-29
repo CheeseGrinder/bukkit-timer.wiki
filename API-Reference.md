@@ -10,29 +10,32 @@ public class TestTimer {
 
     public TestTimer(Plugin plugin) {
         this.timer = new Timer(plugin);
+
+        // you can also set a default template for formatting the time.
+        this.timer = new Timer(plugin, "0.0");
     }
 
     public runTimer() {
-        timer.run(5f, Time.SECOND_0_1, (timeLeft) -> {
+        timer.runSync(5f, Time.SECOND_0_1, (timeLeft) -> {
              Bukkit.broadcastMessage("time left -> " + timeLeft);
         });
 
-        timer.run(5f, Time.SECOND_0_2, () -> {
+        timer.runSync(5f, Time.SECOND_0_2, () -> {
              // Do some stuff
         });
 
-        timer.run(5f, Time.SECOND_0_3);
+        timer.runSync(5f, Time.SECOND_0_3);
 
         // You can add a uuid to make timer for specific entity
-        timer.run(5f, Time.SECOND_0_4, player.getUniqueId(), (timeLeft) -> {
+        timer.runSync(5f, Time.SECOND_0_4, player.getUniqueId(), (timeLeft) -> {
              Bukkit.broadcastMessage("time left -> " + timeLeft);
         });
 
-        timer.run(5f, Time.SECOND_0_5, player.getUniqueId(), () -> {
+        timer.runSync(5f, Time.SECOND_0_5, player.getUniqueId(), () -> {
              // Do some stuff
         });
 
-        timer.run(5f, Time.SECOND_0_6, player.getUniqueId());
+        timer.runSync(5f, Time.SECOND_0_6, player.getUniqueId());
     }
 
     public runAsyncTimer() {
@@ -61,7 +64,7 @@ public class TestTimer {
 
     public runLater() {
         // After 5 seconds callback was called
-        timer.runLater(5, () -> {
+        timer.runLaterSync(5, () -> {
              Bukkit.broadcastMessage("called after 5 secondes");
         });
     }
