@@ -71,7 +71,7 @@ public class TestTimer {
 
     public runLaterAsync() {
         // After 5 seconds callback was called
-        timer.runLaterAsy,nc(5 * 20, () -> {
+        timer.runLaterAsync(5 * 20, () -> {
              Bukkit.broadcastMessage("called after 5 seconds");
         });
     }
