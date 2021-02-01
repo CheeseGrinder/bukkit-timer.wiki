@@ -59,20 +59,20 @@ public class TestTimer {
              // Do some stuff
         });
 
-        timer.runAsync(5f, Time.SECOND_0_5 player.getUniqueId());
+        timer.runAsync(5f, Time.SECOND_0_5, player.getUniqueId());
     }
 
-    public runLater() {
+    public runLaterSync() {
         // After 5 seconds callback was called
         timer.runLaterSync(5, () -> {
-             Bukkit.broadcastMessage("called after 5 secondes");
+             Bukkit.broadcastMessage("called after 5 ticks");
         });
     }
 
     public runLaterAsync() {
         // After 5 seconds callback was called
-        timer.runLaterAsync(5, () -> {
-             Bukkit.broadcastMessage("called after 5 secondes");
+        timer.runLaterAsync(5 * 20, () -> {
+             Bukkit.broadcastMessage("called after 5 seconds");
         });
     }
 }
