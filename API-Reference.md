@@ -63,7 +63,7 @@ public class TestTimer {
     }
 
     public runLaterSync() {
-        // After 5 seconds callback was called
+        // After 5 ticks, callback was called
         timer.runLaterSync(5, () -> {
              Bukkit.broadcastMessage("called after 5 ticks");
         });
@@ -71,7 +71,7 @@ public class TestTimer {
 
     public runLaterAsync() {
         // After 5 seconds callback was called
-        timer.runLaterAsync(5 * 20, () -> {
+        timer.runLaterAsy,nc(5 * 20, () -> {
              Bukkit.broadcastMessage("called after 5 seconds");
         });
     }
