@@ -8,9 +8,6 @@ public class TestTimer {
 
     public TestTimer(JavaPlugin plugin) {
         this.timer = new Timer(plugin);
-
-        // you can also set a default template for formatting the time.
-        this.timer = new Timer(plugin, "0.0");
     }
 
     public void runLoopSync() {
