@@ -36,4 +36,5 @@ public class TestTimer {
 
         timer.runSync(5f, Time.EVERY_0_60, player.getUniqueId());
     }
+}
 ```
